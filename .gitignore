@@ -115,6 +115,9 @@ bundle-analyzer-report.html
 # Flipper
 Flipper-public-certificate.pem
 
+# Ignore large gradle zip
+android/gradle/wrapper/gradle-7.5.1-bin.zip
+
 # Temporary folders
 tmp/
 temp/
