@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSCTA - Music Social Media</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            margin: 20px auto;
+            background: #000;
+            border-radius: 25px;
+            border: 8px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1DB954;
+        }
+        
+        .stories {
+            display: flex;
+            padding: 16px;
+            gap: 12px;
+            overflow-x: auto;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+        }
+        
+        .story-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #1DB954, #1AA34A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+        
+        .add-story {
+            border: 2px dashed #666;
+            background: #1e1e1e;
+        }
+        
+        .story-text {
+            font-size: 12px;
+            color: #b3b3b3;
+        }
+        
+        .post {
+            margin-bottom: 16px;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+        }
+        
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1DB954;
+            margin-right: 12px;
+        }
+        
+        .post-user {
+            flex: 1;
+        }
+        
+        .post-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .post-username {
+            font-size: 12px;
+            color: #b3b3b3;
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 375px;
+            background: linear-gradient(135deg, #1DB954, #1AA34A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        
+        .audio-player {
+            margin: 12px 16px;
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .play-button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #1DB954;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .audio-info {
+            flex: 1;
+        }
+        
+        .audio-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .audio-artist {
+            font-size: 12px;
+            color: #b3b3b3;
+        }
+        
+        .waveform {
+            width: 80px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .wave-bar {
+            width: 2px;
+            background: #1DB954;
+            border-radius: 1px;
+            animation: wave 1s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 32px; }
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+        }
+        
+        .actions-left {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .liked {
+            color: #e22134;
+        }
+        
+        .post-stats {
+            padding: 0 16px 12px;
+        }
+        
+        .likes {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .caption {
+            font-size: 14px;
+            line-height: 18px;
+        }
+        
+        .username-bold {
+            font-weight: 600;
+        }
+        
+        .timestamp {
+            font-size: 12px;
+            color: #6b6b6b;
+            margin-top: 4px;
+        }
+        
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0a0a0a;
+            border-top: 1px solid #2a2a2a;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 16px;
+            align-items: center;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            color: #6b6b6b;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: #fff;
+        }
+        
+        .create-btn {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #6b6b6b;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .create-btn.active {
+            background: #1DB954;
+            border-color: #1DB954;
+            color: #000;
+        }
+        
+        .demo-info {
+            text-align: center;
+            padding: 20px;
+            background: #1e1e1e;
+            margin: 20px;
+            border-radius: 12px;
+        }
+        
+        .demo-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1DB954;
+            margin-bottom: 12px;
+        }
+        
+        .demo-subtitle {
+            color: #b3b3b3;
+            margin-bottom: 16px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px;
+        }
+        
+        .feature {
+            background: #1e1e1e;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .feature-desc {
+            font-size: 12px;
+            color: #b3b3b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-info">
+        <div class="demo-title">🎵 MUSCTA</div>
+        <div class="demo-subtitle">Music Social Media - React Native App Demo</div>
+        <p>Your Flutter app has been successfully converted to React Native!</p>
+    </div>
+
+    <div class="phone-frame">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">MUSCTA</div>
+            <div style="font-size: 24px;">💬</div>
+        </div>
+
+        <!-- Stories -->
+        <div class="stories">
+            <div class="story">
+                <div class="story-avatar add-story">+</div>
+                <div class="story-text">Your Story</div>
+            </div>
+            <div class="story">
+                <div class="story-avatar">🎵</div>
+                <div class="story-text">User 1</div>
+            </div>
+            <div class="story">
+                <div class="story-avatar">🎸</div>
+                <div class="story-text">User 2</div>
+            </div>
+            <div class="story">
+                <div class="story-avatar">🎤</div>
+                <div class="story-text">User 3</div>
+            </div>
+        </div>
+
+        <!-- Posts Feed -->
+        <div style="flex: 1; overflow-y: auto; padding-bottom: 80px;">
+            <!-- Post 1 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-avatar"></div>
+                    <div class="post-user">
+                        <div class="post-name">Muhammad Maftuh</div>
+                        <div class="post-username">@muhammad_maftuh</div>
+                    </div>
+                    <div>⋯</div>
+                </div>
+                
+                <div class="post-image">🎵</div>
+                
+                <div class="audio-player">
+                    <div class="play-button">▶</div>
+                    <div class="audio-info">
+                        <div class="audio-title">My New Track</div>
+                        <div class="audio-artist">Muhammad Maftuh</div>
+                    </div>
+                    <div class="waveform">
+                        <div class="wave-bar" style="height: 8px; animation-delay: 0s;"></div>
+                        <div class="wave-bar" style="height: 16px; animation-delay: 0.1s;"></div>
+                        <div class="wave-bar" style="height: 24px; animation-delay: 0.2s;"></div>
+                        <div class="wave-bar" style="height: 12px; animation-delay: 0.3s;"></div>
+                        <div class="wave-bar" style="height: 32px; animation-delay: 0.4s;"></div>
+                        <div class="wave-bar" style="height: 20px; animation-delay: 0.5s;"></div>
+                        <div class="wave-bar" style="height: 8px; animation-delay: 0.6s;"></div>
+                        <div class="wave-bar" style="height: 28px; animation-delay: 0.7s;"></div>
+                    </div>
+                </div>
+                
+                <div class="post-actions">
+                    <div class="actions-left">
+                        <button class="action-btn liked">♥</button>
+                        <button class="action-btn">💬</button>
+                        <button class="action-btn">📤</button>
+                    </div>
+                    <button class="action-btn">🔖</button>
+                </div>
+                
+                <div class="post-stats">
+                    <div class="likes">42 likes</div>
+                    <div class="caption">
+                        <span class="username-bold">@muhammad_maftuh</span> 
+                        Just dropped this new track! What do you think? 🎵 #newmusic #original
+                    </div>
+                    <div class="timestamp">2 hours ago</div>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-avatar" style="background: #e22134;"></div>
+                    <div class="post-user">
+                        <div class="post-name">Music Lover</div>
+                        <div class="post-username">@musiclover</div>
+                    </div>
+                    <div>⋯</div>
+                </div>
+                
+                <div class="audio-player">
+                    <div class="play-button">⏸</div>
+                    <div class="audio-info">
+                        <div class="audio-title">Acoustic Cover</div>
+                        <div class="audio-artist">Music Lover</div>
+                    </div>
+                    <div class="waveform">
+                        <div class="wave-bar" style="height: 12px; animation-delay: 0.1s;"></div>
+                        <div class="wave-bar" style="height: 28px; animation-delay: 0.2s;"></div>
+                        <div class="wave-bar" style="height: 16px; animation-delay: 0.3s;"></div>
+                        <div class="wave-bar" style="height: 32px; animation-delay: 0.4s;"></div>
+                        <div class="wave-bar" style="height: 8px; animation-delay: 0.5s;"></div>
+                        <div class="wave-bar" style="height: 24px; animation-delay: 0.6s;"></div>
+                    </div>
+                </div>
+                
+                <div class="post-actions">
+                    <div class="actions-left">
+                        <button class="action-btn">♡</button>
+                        <button class="action-btn">💬</button>
+                        <button class="action-btn">📤</button>
+                    </div>
+                    <button class="action-btn">🔖</button>
+                </div>
+                
+                <div class="post-stats">
+                    <div class="likes">18 likes</div>
+                    <div class="caption">
+                        <span class="username-bold">@musiclover</span> 
+                        Acoustic version of my favorite song 🎸 #acoustic #cover
+                    </div>
+                    <div class="timestamp">5 hours ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active">🏠</div>
+            <div class="nav-item">🔍</div>
+            <div class="nav-item">
+                <div class="create-btn">+</div>
+            </div>
+            <div class="nav-item">♡</div>
+            <div class="nav-item">👤</div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon">🔐</div>
+            <div class="feature-title">Authentication</div>
+            <div class="feature-desc">Google Sign-in with Firebase</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🎵</div>
+            <div class="feature-title">Music Sharing</div>
+            <div class="feature-desc">Share audio clips with posts</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🔍</div>
+            <div class="feature-title">Search</div>
+            <div class="feature-desc">Find users, music, hashtags</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💬</div>
+            <div class="feature-title">Real-time Chat</div>
+            <div class="feature-desc">Connect with music lovers</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🔔</div>
+            <div class="feature-title">Activity Feed</div>
+            <div class="feature-desc">Real-time notifications</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">👤</div>
+            <div class="feature-title">User Profiles</div>
+            <div class="feature-desc">Customizable profiles</div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.querySelectorAll('.play-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent === '▶') {
+                    this.textContent = '⏸';
+                } else {
+                    this.textContent = '▶';
+                }
+            });
+        });
+
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            if (btn.textContent === '♡') {
+                btn.addEventListener('click', function() {
+                    this.textContent = '♥';
+                    this.classList.add('liked');
+                });
+            }
+        });
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
